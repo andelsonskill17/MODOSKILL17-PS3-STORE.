@@ -1,54 +1,232 @@
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MODOSKILL17 STORE 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MODOSKILL17 PS3 STORE</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#070b18;color:#fff;font-family:Arial,sans-serif}
-header{padding:28px 16px;text-align:center;background:#101a35;border-bottom:2px solid #00c8ff}
-h1{color:#00d9ff;text-shadow:0 0 15px #008cff}
-header p{color:#b9d9ed}
-main{max-width:900px;margin:auto;padding:20px}
-input{width:100%;padding:14px;border-radius:10px;border:1px solid #00bfff;background:#101a35;color:white}
-h2{color:#00d9ff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:#111b32;border:1px solid #087ca5;border-radius:12px;padding:18px}
-.card h3{color:#00d9ff}
-.card p{color:#c4d0df}
-.tag{color:#8deaff;font-size:13px}
-footer{text-align:center;padding:25px;color:#9aabc4}
+body{
+ margin:0;background:#050b18;color:#fff;
+ font-family:Arial,sans-serif
+}
+header{
+ text-align:center;padding:30px 15px;
+ background:linear-gradient(135deg,#061a3d,#003b83);
+ border-bottom:2px solid #00aaff
+}
+header h1{color:#00c8ff;text-shadow:0 0 15px #008cff}
+header p{color:#c8eaff}
+nav{
+ display:flex;justify-content:center;flex-wrap:wrap;
+ gap:10px;padding:15px;background:#08152a;
+ position:sticky;top:0;z-index:10
+}
+nav a{
+ color:#00c8ff;text-decoration:none;
+ border:1px solid #007bff;padding:9px 12px;
+ border-radius:8px;font-size:14px
+}
+nav a:hover{background:#004b99;color:white}
+.search{padding:20px;text-align:center}
+.search input{
+ width:95%;max-width:500px;padding:14px;
+ border-radius:10px;border:1px solid #00aaff;
+ background:#101f38;color:white;font-size:16px
+}
+section{padding:20px 15px}
+h2{
+ color:#00c8ff;border-bottom:1px solid #087bce;
+ padding-bottom:10px
+}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px
+}
+.card{
+ background:#0c1b32;border:1px solid #075ca8;
+ border-radius:12px;padding:18px;
+ box-shadow:0 0 10px #003b66
+}
+.icon{font-size:42px;text-align:center}
+.card h3{color:#00c8ff;text-align:center}
+.card p{color:#c7d8ed;line-height:1.5}
+.tag{
+ display:inline-block;background:#063d72;
+ color:#8bdcff;padding:5px 9px;
+ border-radius:20px;font-size:12px
+}
+.card a{
+ display:block;text-align:center;margin-top:14px;
+ padding:10px;background:#006bd6;
+ color:white;text-decoration:none;border-radius:8px
+}
+.card a:hover{background:#009dff}
+.notice{
+ background:#14243a;border-left:4px solid #00aaff;
+ padding:13px;border-radius:8px;color:#d6eaff
+}
+footer{
+ text-align:center;padding:25px;
+ background:#08152a;color:#8abce8;
+ border-top:1px solid #087bce
+}
 </style>
 </head>
 <body>
+
 <header>
-<h1>MODOSKILL17 STORE</h1>
-<p>HOME BREWS • PORTS • EMULADORES • PS3</p>
-<p>2026</p>
+<h1>🎮 MODOSKILL17 PS3 STORE</h1>
+<p>O teu espaço de jogos, Homebrew e ferramentas PS3</p>
 </header>
-<main>
-<input id="search" placeholder="Pesquisar aplicações..." oninput="filterApps()">
-<h2>Catálogo Homebrew</h2>
-<div class="grid" id="apps">
-<div class="card"><h3>webMAN MOD</h3><p>Gestão de jogos e funcionalidades para PS3.</p><span class="tag">HOME BREW</span></div>
-<div class="card"><h3>multiMAN</h3><p>Gestor de ficheiros e conteúdos para PS3.</p><span class="tag">HOME BREW</span></div>
-<div class="card"><h3>IRISMAN</h3><p>Gestor de conteúdos para PS3.</p><span class="tag">HOME BREW</span></div>
-<div class="card"><h3>RetroArch</h3><p>Plataforma de emulação.</p><span class="tag">EMULADOR</span></div>
-<div class="card"><h3>Movian</h3><p>Centro multimédia para PS3.</p><span class="tag">MULTIMÉDIA</span></div>
-<div class="card"><h3>DeepPlay v7</h3><p>Aplicação por confirmar.</p><span class="tag">A VERIFICAR</span></div>
-<div class="card"><h3>Cloud Fire</h3><p>Aplicação por confirmar.</p><span class="tag">A VERIFICAR</span></div>
+
+<nav>
+<a href="#inicio">Início</a>
+<a href="#homebrew">Homebrew</a>
+<a href="#jogos">Jogos PS3</a>
+<a href="#hen">Ferramentas HEN</a>
+</nav>
+
+<div class="search">
+<input type="text" id="pesquisa" placeholder="🔎 Procurar jogos ou aplicações..." onkeyup="pesquisar()">
 </div>
-</main>
-<footer>MODOSKILL17 STORE 2026 — Projeto independente</footer>
+
+<section id="inicio">
+<h2>🏠 Bem-vindo à loja</h2>
+<p>Bem-vindo à MODOSKILL17 PS3 STORE! Aqui encontras informações sobre aplicações Homebrew, jogos e ferramentas para PlayStation 3.</p>
+<div class="notice">
+<strong>Nota:</strong> Esta página é um catálogo informativo. Usa apenas ficheiros legais e fontes oficiais. Verifica sempre a compatibilidade com a tua versão do PS3 e do HEN.
+</div>
+</section>
+
+<section id="homebrew">
+<h2>🛠️ Aplicações Homebrew</h2>
+<div class="cards">
+
+<div class="card">
+<div class="icon">🌐</div>
+<h3>webMAN MOD</h3>
+<p>Aplicação Homebrew com ferramentas de gestão e funcionalidades adicionais para PS3.</p>
+<span class="tag">Homebrew</span>
+<a href="https://github.com/aldostools/webman-mod/releases" target="_blank">Página oficial</a>
+</div>
+
+<div class="card">
+<div class="icon">📁</div>
+<h3>multiMAN</h3>
+<p>Gestor de ficheiros e aplicações para a consola PlayStation 3.</p>
+<span class="tag">Gestor</span>
+<a href="https://store.brewology.com/ps3/multiman/versions/" target="_blank">Consultar versões</a>
+</div>
+
+<div class="card">
+<div class="icon">💿</div>
+<h3>IRISMAN</h3>
+<p>Gestor Homebrew com várias ferramentas para a consola PS3.</p>
+<span class="tag">Homebrew</span>
+<a href="https://github.com/aldostools/IRISMAN" target="_blank">Página do projeto</a>
+</div>
+
+<div class="card">
+<div class="icon">🎵</div>
+<h3>Movian</h3>
+<p>Aplicação multimédia para reproduzir conteúdos na consola.</p>
+<span class="tag">Multimédia</span>
+<a href="https://apps.movian.eu/" target="_blank">Página oficial</a>
+</div>
+
+<div class="card">
+<div class="icon">🎮</div>
+<h3>RetroArch</h3>
+<p>Plataforma de emulação. Confirma os requisitos e a compatibilidade antes de instalar.</p>
+<span class="tag">Emulação</span>
+<a href="https://docs.libretro.com/" target="_blank">Documentação</a>
+</div>
+
+</div>
+</section>
+
+<section id="jogos">
+<h2>🎮 Jogos PS3</h2>
+<div class="cards">
+
+<div class="card">
+<div class="icon">🚗</div>
+<h3>GTA V</h3>
+<p>Jogo de ação e mundo aberto da série Grand Theft Auto.</p>
+<span class="tag">Ação</span>
+</div>
+
+<div class="card">
+<div class="icon">⚔️</div>
+<h3>God of War III</h3>
+<p>Aventura de ação protagonizada por Kratos.</p>
+<span class="tag">Aventura</span>
+</div>
+
+<div class="card">
+<div class="icon">⚽</div>
+<h3>PES</h3>
+<p>Série de jogos de futebol disponível na PlayStation 3.</p>
+<span class="tag">Desporto</span>
+</div>
+
+<div class="card">
+<div class="icon">🧭</div>
+<h3>Uncharted 3</h3>
+<p>Aventura de ação com exploração e narrativa cinematográfica.</p>
+<span class="tag">Aventura</span>
+</div>
+
+</div>
+<p class="notice">Os jogos apresentados são exemplos de catálogo. Não disponibilizamos cópias não autorizadas.</p>
+</section>
+
+<section id="hen">
+<h2>⚙️ Ferramentas PS3 HEN</h2>
+<div class="cards">
+
+<div class="card">
+<div class="icon">🔧</div>
+<h3>PS3HEN</h3>
+<p>Ferramenta que permite executar aplicações Homebrew em consolas compatíveis.</p>
+<span class="tag">HEN</span>
+<a href="https://www.psx-place.com/" target="_blank">Comunidade PSX-Place</a>
+</div>
+
+<div class="card">
+<div class="icon">🖥️</div>
+<h3>Informações do sistema</h3>
+<p>Antes de instalar qualquer aplicação, confirma o modelo da consola, firmware e compatibilidade.</p>
+<span class="tag">Sistema</span>
+</div>
+
+<div class="card">
+<div class="icon">📦</div>
+<h3>Package Manager</h3>
+<p>Ferramenta do sistema para gerir a instalação de pacotes PKG compatíveis.</p>
+<span class="tag">Instalação</span>
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>© 2026 MODOSKILL17 PS3 STORE</p>
+<p>Feito para a comunidade PlayStation 3 🇦🇴</p>
+</footer>
+
 <script>
-function filterApps(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.card').forEach(c=>{
-c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
-});
+function pesquisar(){
+ let texto=document.getElementById("pesquisa").value.toLowerCase();
+ let cartoes=document.querySelectorAll(".card");
+ cartoes.forEach(function(cartao){
+  cartao.style.display=cartao.innerText.toLowerCase().includes(texto)?"block":"none";
+ });
 }
 </script>
+
 </body>
 </html>
-Vamos continuar a construir a tua loja MODOSKILL17 PS3 STORE
+
